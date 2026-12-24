@@ -23,6 +23,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/safety" className="hover:text-white">
+                Safety
+              </Link>
+            </li>
+            <li>
+              <Link href="/transition" className="hover:text-white">
+                Energy Transition
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="text-sm leading-relaxed">
