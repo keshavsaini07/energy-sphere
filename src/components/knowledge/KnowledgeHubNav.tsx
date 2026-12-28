@@ -8,9 +8,12 @@ const hubLinks = [
   { href: "/equipment", label: "Equipment Encyclopedia", hint: "Assets & their role" },
   { href: "/safety", label: "Safety", hint: "Process safety & barriers" },
   { href: "/transition", label: "Energy Transition", hint: "Emissions & low-carbon" },
+  { href: "/videos", label: "Videos", hint: "See it in motion" },
+  { href: "/stories", label: "People & Stories", hint: "Who uses it" },
+  { href: "/business", label: "Business Impact", hint: "Value & calculators" },
 ];
 
-/** Cross-links the four knowledge areas. Drop it on any knowledge page. */
+/** Cross-links the knowledge and impact areas. Drop it on any knowledge page. */
 export function KnowledgeHubNav() {
   const pathname = usePathname() ?? "";
   return (

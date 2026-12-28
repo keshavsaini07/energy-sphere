@@ -1,8 +1,8 @@
 const steps = [
-  { x: 20, title: "1 · Capture", sub: "From flue gas or process gas", color: "#0ea5e9" },
-  { x: 230, title: "2 · Compress", sub: "Raise CO₂ to dense phase", color: "#6366f1" },
-  { x: 440, title: "3 · Transport", sub: "Pipeline or ship", color: "#8b5cf6" },
-  { x: 650, title: "4 · Inject", sub: "Down a dedicated well", color: "#059669" },
+  { x: 20, title: "1 · Capture", sub: "From flue gas or process gas", color: "#0369a1" },
+  { x: 230, title: "2 · Compress", sub: "Raise CO₂ to dense phase", color: "#4f46e5" },
+  { x: 440, title: "3 · Transport", sub: "Pipeline or ship", color: "#7c3aed" },
+  { x: 650, title: "4 · Inject", sub: "Down a dedicated well", color: "#047857" },
 ];
 
 export function CcusChainDiagram() {

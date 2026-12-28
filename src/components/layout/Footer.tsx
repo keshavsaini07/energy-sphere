@@ -29,6 +29,16 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/stories" className="hover:text-white">
+                People &amp; Stories
+              </Link>
+            </li>
+            <li>
+              <Link href="/videos" className="hover:text-white">
+                Videos
+              </Link>
+            </li>
+            <li>
               <Link href="/transition" className="hover:text-white">
                 Energy Transition
               </Link>

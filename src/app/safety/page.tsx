@@ -7,6 +7,8 @@ import { DiagramFrame } from "@/components/knowledge/DiagramFrame";
 import { BowTieDiagram } from "@/features/safety/diagrams/BowTieDiagram";
 import { LayersOfProtectionDiagram } from "@/features/safety/diagrams/LayersOfProtectionDiagram";
 import { HierarchyOfControlsDiagram } from "@/features/safety/diagrams/HierarchyOfControlsDiagram";
+import { VideoCard } from "@/features/videos/components/VideoCard";
+import { getVideosByTopic } from "@/data/knowledge/videos";
 import {
   digitalSafety,
   majorIncidents,
@@ -29,13 +31,14 @@ const pageSections = [
   { id: "controls", label: "Hierarchy of controls" },
   { id: "psm", label: "PSM & indicators" },
   { id: "permits", label: "Permit-to-work" },
+  { id: "watch", label: "Watch" },
   { id: "digital", label: "Digital safety" },
 ];
 
 export default function SafetyPage() {
   const fatalities = majorIncidents.reduce((sum, i) => sum + i.fatalities, 0);
   return (
-    <main className="bg-slate-50 text-slate-900">
+    <main id="main-content" tabIndex={-1} className="bg-slate-50 text-slate-900 focus:outline-none">
       <KnowledgeHero
         eyebrow="Safety"
         title="Safety is the licence to operate"
@@ -96,7 +99,7 @@ export default function SafetyPage() {
               <div className="mt-5 flex-1 rounded-xl bg-emerald-500/10 p-4 text-sm text-emerald-200">
                 <span className="font-semibold text-emerald-300">Legacy: </span>{inc.legacy}
               </div>
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="mt-4 text-xs text-slate-400">
                 Source:{" "}
                 {inc.source.href ? (
                   <a href={inc.source.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">{inc.source.label}</a>
@@ -143,7 +146,7 @@ export default function SafetyPage() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {psmElements.map((e, i) => (
             <li key={e.name} className="rounded-xl border border-slate-200 bg-white p-4">
-              <span className="text-xs font-semibold text-amber-600">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-xs font-semibold text-amber-700">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-1 font-semibold">{e.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{e.note}</p>
             </li>
@@ -154,7 +157,7 @@ export default function SafetyPage() {
         <p className="mt-2 max-w-3xl text-slate-600">Tiers 1–2 count actual losses of containment (lagging). Tiers 3–4 track weak signals and system health (leading), so problems are found before they become events.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
           {pseTiers.map((t, i) => (
-            <div key={t.tier} className={`rounded-2xl p-5 text-white ${["bg-red-700", "bg-orange-600", "bg-amber-500", "bg-emerald-600"][i]}`}>
+            <div key={t.tier} className={`rounded-2xl p-5 text-white ${["bg-red-700", "bg-orange-700", "bg-amber-700", "bg-emerald-700"][i]}`}>
               <p className="text-xs font-semibold uppercase tracking-wider opacity-80">{t.type}</p>
               <h4 className="mt-1 text-xl font-bold">{t.tier}</h4>
               <p className="mt-2 text-sm leading-relaxed opacity-95">{t.description}</p>
@@ -169,6 +172,16 @@ export default function SafetyPage() {
             <li key={p.name} className="rounded-xl border border-slate-200 bg-white p-5">
               <h3 className="font-semibold">{p.name}</h3>
               <p className="mt-1 text-sm text-slate-600">{p.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="watch" eyebrow="Watch" title="Investigation videos" intro="The U.S. Chemical Safety Board publishes animations of its investigations. They are some of the most powerful process-safety training material available.">
+        <ul className="grid gap-6 lg:grid-cols-3">
+          {[...getVideosByTopic("safety"), ...getVideosByTopic("upstream")].map((v) => (
+            <li key={v.id}>
+              <VideoCard video={v} compact />
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 /**
- * Stage 3 image registry (kept separate from src/data/media.ts so this
+ * Stage 3 + Stage 4 image registry (kept separate from src/data/media.ts so this
  * stage can be dropped in without editing earlier files).
  * All images are AI-generated illustrations created with Microsoft Copilot.
  */
@@ -27,6 +27,19 @@ export const stage3Images = {
   "low-carbon-hub": {
     src: "/images/stage3/low-carbon-hub.webp",
     alt: "Carbon capture columns beside an electrolyser building with solar and wind",
+  },
+  // ── Stage 4 ──
+  "operations-centre": {
+    src: "/images/stage4/operations-centre.webp",
+    alt: "Integrated remote operations centre with engineers facing a large video wall of plant data",
+  },
+  "field-operator": {
+    src: "/images/stage4/field-operator.webp",
+    alt: "Field operator in PPE using a rugged tablet at an oilfield well pad at sunrise",
+  },
+  "strategy-boardroom": {
+    src: "/images/stage4/strategy-boardroom.webp",
+    alt: "Team reviewing value-chain charts in a boardroom overlooking a refinery at dusk",
   },
 } as const;
 

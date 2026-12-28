@@ -48,7 +48,7 @@ export function KnowledgeHero({ eyebrow, title, description, image, gradient = "
         ) : null}
       </div>
       {img ? (
-        <p className="absolute bottom-2 right-3 text-[10px] text-white/50">Illustration generated with Microsoft Copilot</p>
+        <p className="absolute bottom-2 right-3 text-[11px] text-white/75">Illustration generated with Microsoft Copilot</p>
       ) : null}
     </section>
   );

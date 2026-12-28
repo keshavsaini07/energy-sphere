@@ -69,3 +69,12 @@ export interface EquipmentItem {
   standards?: string[];
   relatedSlugs: string[];
 }
+
+/** Fields an equipment card needs. Full EquipmentItem records satisfy it. */
+export type EquipmentCardData = Pick<EquipmentItem, "slug" | "name" | "segment" | "category" | "tagline" | "image" | "safetyCritical">;
+
+/** Lightweight record sent to the client-side explorer (keeps the RSC payload small). */
+export interface EquipmentSummary extends EquipmentCardData {
+  /** Pre-lowercased text used for search. */
+  searchText: string;
+}

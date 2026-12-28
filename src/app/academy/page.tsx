@@ -26,7 +26,7 @@ export default function AcademyPage() {
   const totalDiagrams = academyTopics.reduce((n, t) => n + t.diagrams.length, 0);
 
   return (
-    <>
+    <main id="main-content">
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image src={images.controlRoom.src} alt={images.controlRoom.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
         <div
@@ -121,6 +121,6 @@ export default function AcademyPage() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

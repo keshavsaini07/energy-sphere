@@ -34,7 +34,7 @@ const maturityStyle: Record<string, string> = {
 
 export default function TransitionPage() {
   return (
-    <main className="bg-slate-50 text-slate-900">
+    <main id="main-content" tabIndex={-1} className="bg-slate-50 text-slate-900 focus:outline-none">
       <KnowledgeHero
         eyebrow="Energy Transition"
         title="Lower-carbon barrels, and what comes next"
@@ -48,7 +48,7 @@ export default function TransitionPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {transitionStats.map((s) => (
             <li key={s.label} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="text-3xl font-bold text-amber-600">{s.value}</span>
+              <span className="text-3xl font-bold text-amber-700">{s.value}</span>
               <span className="mt-1 font-semibold">{s.label}</span>
               <p className="mt-2 flex-1 text-sm text-slate-600">{s.detail}</p>
               <a href={s.source.href} target="_blank" rel="noopener noreferrer" className="mt-4 text-xs text-slate-500 underline hover:text-slate-800">
@@ -105,7 +105,7 @@ export default function TransitionPage() {
               See how a{" "}
               <Link href="/equipment/flare-system" className="font-semibold text-amber-400 hover:underline">flare system</Link> works and why emergency flaring can never be fully removed.
             </p>
-            <a href={flaringFacts.source.href} target="_blank" rel="noopener noreferrer" className="mt-4 block text-xs text-slate-500 underline">
+            <a href={flaringFacts.source.href} target="_blank" rel="noopener noreferrer" className="mt-4 block text-xs text-slate-400 underline">
               {flaringFacts.source.label}
             </a>
           </div>

@@ -8,6 +8,8 @@ import { EquipmentCard } from "@/features/equipment/components/EquipmentCard";
 import { SchematicRenderer } from "@/features/equipment/schematics/SchematicRenderer";
 import { equipment, getEquipment, getRelatedEquipment } from "@/data/equipment";
 import { segmentMeta } from "@/data/knowledge/segments";
+import { getVideosForEquipment } from "@/data/knowledge/videos";
+import { VideoCard } from "@/features/videos/components/VideoCard";
 
 type Params = Promise<{ slug: string }>;
 
@@ -63,9 +65,10 @@ export default async function EquipmentDetailPage({ params }: { params: Params }
 
   const seg = segmentMeta[item.segment];
   const related = getRelatedEquipment(item);
+  const relatedVideos = getVideosForEquipment(item.slug);
 
   return (
-    <main className="bg-slate-50 text-slate-900">
+    <main id="main-content" tabIndex={-1} className="bg-slate-50 text-slate-900 focus:outline-none">
       <KnowledgeHero eyebrow={`${seg.label} · ${item.category}`} title={item.name} description={item.summary} image={item.image} gradient={seg.gradient}>
         <div className="flex flex-wrap gap-2">
           {item.safetyCritical ? (
@@ -219,6 +222,20 @@ export default async function EquipmentDetailPage({ params }: { params: Params }
             </p>
           ) : null}
         </section>
+
+        {/* Videos */}
+        {relatedVideos.length > 0 ? (
+          <section aria-labelledby="videos-title">
+            <h2 id="videos-title" className="text-2xl font-bold">Watch it in action</h2>
+            <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {relatedVideos.map((v) => (
+                <li key={v.id}>
+                  <VideoCard video={v} compact />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {/* Related */}
         {related.length > 0 ? (

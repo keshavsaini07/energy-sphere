@@ -4,7 +4,7 @@ import { KnowledgeHubNav } from "@/components/knowledge/KnowledgeHubNav";
 import { KnowledgeHero } from "@/components/knowledge/KnowledgeHero";
 import { Section } from "@/components/knowledge/Section";
 import { EquipmentExplorer } from "@/features/equipment/components/EquipmentExplorer";
-import { equipment, equipmentCategories, equipmentStats } from "@/data/equipment";
+import { equipmentCategories, equipmentStats, equipmentSummaries } from "@/data/equipment";
 
 export const metadata: Metadata = {
   title: "Equipment Encyclopedia | EnergySphere",
@@ -21,7 +21,7 @@ const lenses = [
 
 export default function EquipmentPage() {
   return (
-    <main className="bg-slate-50 text-slate-900">
+    <main id="main-content" tabIndex={-1} className="bg-slate-50 text-slate-900 focus:outline-none">
       <KnowledgeHero
         eyebrow="Equipment Encyclopedia"
         title="The machines behind every barrel"
@@ -49,7 +49,7 @@ export default function EquipmentPage() {
       </Section>
 
       <Section id="explore" tone="muted" eyebrow="Explore" title="Find an asset" intro="Filter by value-chain segment or category, or search for a component.">
-        <EquipmentExplorer items={equipment} categories={equipmentCategories} />
+        <EquipmentExplorer items={equipmentSummaries} categories={equipmentCategories} />
       </Section>
 
       <Section tone="dark" eyebrow="Why it matters" title="Asset reliability is a business strategy" intro="In a capital-intensive industry, availability of critical equipment drives production, margin and safety at the same time.">

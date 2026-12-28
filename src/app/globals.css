@@ -85,3 +85,16 @@ body {
   .es-reveal { opacity: 1; transform: none; transition: none; }
   .es-flow, .es-pulse, .es-marquee { animation: none; }
 }
+/* Append to src/app/globals.css.
+   Turns off animations (e.g. the animated flow paths in Stage 2 diagrams,
+   hero motion from Stage 1) for users who ask the OS for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

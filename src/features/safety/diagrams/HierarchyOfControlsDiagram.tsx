@@ -1,8 +1,8 @@
 const levels = [
-  { name: "Elimination", example: "Remove the hazard — e.g. design out a hydrocarbon inventory", color: "#059669" },
-  { name: "Substitution", example: "Use something less hazardous — e.g. a less toxic chemical", color: "#16a34a" },
-  { name: "Engineering controls", example: "Isolate people — e.g. guards, ventilation, interlocks", color: "#ca8a04" },
-  { name: "Administrative controls", example: "Change how people work — permits, procedures, training", color: "#ea580c" },
+  { name: "Elimination", example: "Remove the hazard — e.g. design out a hydrocarbon inventory", color: "#047857" },
+  { name: "Substitution", example: "Use something less hazardous — e.g. a less toxic chemical", color: "#15803d" },
+  { name: "Engineering controls", example: "Isolate people — e.g. guards, ventilation, interlocks", color: "#a16207" },
+  { name: "Administrative controls", example: "Change how people work — permits, procedures, training", color: "#c2410c" },
   { name: "PPE", example: "Protect the worker — hard hat, FR clothing, gas monitor", color: "#dc2626" },
 ];
 

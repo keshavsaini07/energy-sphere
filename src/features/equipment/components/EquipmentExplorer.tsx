@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { EquipmentCategory, EquipmentItem, ValueChainSegment } from "@/types/equipment";
+import type { EquipmentCategory, EquipmentSummary, ValueChainSegment } from "@/types/equipment";
 import { segmentMeta, segmentOrder } from "@/data/knowledge/segments";
 import { EquipmentCard } from "./EquipmentCard";
 
 interface Props {
-  items: EquipmentItem[];
+  items: EquipmentSummary[];
   categories: EquipmentCategory[];
 }
 
@@ -25,8 +25,7 @@ export function EquipmentExplorer({ items, categories }: Props) {
       if (category !== "all" && e.category !== category) return false;
       if (criticalOnly && !e.safetyCritical) return false;
       if (!q) return true;
-      const haystack = [e.name, e.tagline, e.summary, ...e.components.map((c) => c.name)].join(" ").toLowerCase();
-      return haystack.includes(q);
+      return e.searchText.includes(q);
     });
   }, [items, query, segment, category, criticalOnly]);
 
@@ -54,7 +53,7 @@ export function EquipmentExplorer({ items, categories }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. compressor, valve, tank, catalyst…"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
             />
           </div>
           <div>

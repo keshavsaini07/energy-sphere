@@ -20,7 +20,7 @@ export function EmissionsShareChart() {
           </li>
         ))}
       </ul>
-      <div className="mt-2 flex justify-between text-xs text-slate-400" aria-hidden>
+      <div className="mt-2 flex justify-between text-xs text-slate-500" aria-hidden>
         <span>0%</span>
         <span>50%</span>
         <span>100% of energy-related GHG</span>

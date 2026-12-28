@@ -7,5 +7,5 @@ export const navLinks = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/knowledge", label: "Knowledge" },
   { href: "/equipment", label: "Equipment" },
-  { href: "/about", label: "About" },
+  { href: "/business", label: "Business Impact" },
 ];

@@ -15,7 +15,7 @@ export function DiagramFrame({ title, caption, minWidth = 560, children }: Props
         <span className="block text-base font-semibold text-slate-900">{title}</span>
         {caption ? <span className="mt-1 block text-sm text-slate-600">{caption}</span> : null}
       </figcaption>
-      <div className="overflow-x-auto" tabIndex={0} aria-label={`${title} diagram, scrollable`}>
+      <div role="region" className="overflow-x-auto rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" tabIndex={0} aria-label={`${title} (scrolls horizontally on small screens)`}>
         <div style={{ minWidth }}>{children}</div>
       </div>
     </figure>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Industry Explorer" };
 
 export default function IndustryPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <main id="main-content" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <PageHeader
         eyebrow="Industry Explorer"
         title="Upstream, midstream and downstream"
@@ -18,6 +18,6 @@ export default function IndustryPage() {
           <IndustryCard key={i.id} industry={i} />
         ))}
       </div>
-    </div>
+    </main>
   );
 }
